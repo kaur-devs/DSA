@@ -17,25 +17,23 @@ class Solution {
     List<List<Integer>> list = new ArrayList<>();
     public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
         List<Integer> sublist = new ArrayList<>();
-        if(root==null){
+        if(root == null){
             return list;
         }
-        findPath(root,targetSum,sublist);
+        findPaths(root,targetSum,sublist);
         return list;
     }
-    public void findPath(TreeNode root,int targetSum,
-    List<Integer> sublist){
-        if(root==null){
+    public void findPaths(TreeNode root,int targetSum,List<Integer> sublist){
+        if(root == null){
             return;
         }
         sublist.add(root.val);
-        int k=targetSum-root.val;
-        if(root.left==null && root.right==null && k==0){
+        if(targetSum == root.val && root.left == null && root.right == null){
             list.add(new ArrayList<>(sublist));
         }
-        else {
-            findPath(root.left,k,sublist);
-            findPath(root.right,k,sublist);
+        else{
+            findPaths(root.left,targetSum-root.val,sublist);
+            findPaths(root.right,targetSum-root.val,sublist);
         }
         sublist.remove(sublist.size()-1);
     }
