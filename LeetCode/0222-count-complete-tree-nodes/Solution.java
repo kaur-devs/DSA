@@ -18,19 +18,8 @@ class Solution {
         if(root==null){
             return 0;
         }
-        List <Integer> list=new ArrayList<>();
-        Queue <TreeNode> q=new LinkedList<>();
-        q.add(root);
-        while(!q.isEmpty()){
-            TreeNode temp=q.poll();
-            list.add(temp.val);
-            if(temp.left!=null){
-                q.add(temp.left);
-            }
-            if(temp.right!=null){
-                q.add(temp.right);
-            }
-        }
-        return list.size();
+        int left=countNodes(root.left);
+        int right=countNodes(root.right);
+        return left+right+1;
     }
 }
